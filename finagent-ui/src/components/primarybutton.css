@@ -1,0 +1,53 @@
+.btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary--solid {
+  background: linear-gradient(180deg, #d9b662 0%, var(--gold) 100%);
+  color: #17130a;
+  box-shadow: 0 8px 24px -8px rgba(201, 162, 75, 0.55);
+}
+
+.btn-primary--solid:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -8px rgba(201, 162, 75, 0.65);
+}
+
+.btn-primary--ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--hairline);
+}
+
+.btn-primary--ghost:hover:not(:disabled) {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary__spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

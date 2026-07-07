@@ -1,0 +1,445 @@
+.profile__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.profile__header h1 {
+  font-size: 24px;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+
+.profile__header p {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.profile__edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.profile__edit-btn:hover {
+  opacity: 0.9;
+}
+
+.profile__edit-card {
+  max-width: 620px;
+}
+
+.profile__edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.profile__risk-picker {
+  margin: 4px 0 8px;
+}
+
+.profile__risk-picker-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.profile__risk-options {
+  display: flex;
+  gap: 10px;
+}
+
+.profile__risk-pill {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--panel-light);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile__risk-pill--active {
+  border-color: var(--gold-line);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.profile__edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.profile__edit-actions .btn-primary {
+  width: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.profile__grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+}
+
+.profile__span2 {
+  grid-column: span 1;
+}
+
+.profile__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 28px;
+  padding-bottom: 24px;
+}
+
+.profile__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.profile__name {
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.profile__email {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.profile__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+
+  background: var(--panel-light);
+  border: 1px solid var(--hairline);
+
+  color: var(--sage);
+  font-size: 12px;
+
+  padding: 6px 14px;
+  border-radius: 999px;
+
+  margin-top: 16px;
+}
+
+.profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.profile__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile__stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.profile__stat-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--paper);
+}
+
+.profile__detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.profile__detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+}
+
+.profile__detail-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.profile__detail-value {
+  display: block;
+  font-size: 14px;
+  color: var(--paper);
+  margin-top: 2px;
+}
+
+@media (max-width: 800px) {
+  .profile__grid {
+    grid-template-columns: 1fr;
+  }
+  .profile__stats,
+  .profile__detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===========================
+   NEW PROFILE VIEW DESIGN
+=========================== */
+
+.profile__view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+/* TOP PROFILE CARD */
+
+.profile__hero {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+}
+
+
+.profile__hero .profile__avatar {
+
+  margin: 0;
+
+  width: 76px;
+
+  height: 76px;
+
+  font-size: 24px;
+
+}
+
+
+.profile__hero-info {
+
+  flex: 1;
+
+}
+
+
+.profile__hero-info h2 {
+
+  color: var(--paper);
+
+  font-size: 22px;
+
+  margin-bottom: 6px;
+
+}
+
+
+.profile__hero-info p {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ink-muted);
+
+  font-size: 14px;
+
+}
+
+
+/* DATE BOXES */
+
+
+.profile__dates {
+
+  display: flex;
+
+  gap: 14px;
+
+}
+
+
+.profile__dates div {
+
+  min-width: 130px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: var(--panel-light);
+
+  border: 1px solid var(--hairline);
+
+}
+
+
+.profile__dates svg {
+
+  color: var(--gold);
+
+}
+
+
+.profile__dates span {
+
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--ink-muted);
+
+  font-size: 12px;
+
+}
+
+
+.profile__dates strong {
+
+  color: var(--paper);
+
+  font-size: 14px;
+
+}
+
+
+
+/* INFORMATION CARDS */
+
+
+.profile__info-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2,1fr);
+
+  gap: 18px 30px;
+
+}
+
+
+.profile__info-grid div {
+
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: var(--panel-light);
+
+  border: 1px solid var(--hairline);
+
+}
+
+
+.profile__info-grid span {
+
+  display: block;
+
+  color: var(--ink-muted);
+
+  font-size: 12px;
+
+  margin-bottom: 6px;
+
+}
+
+
+.profile__info-grid strong {
+
+  color: var(--paper);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+}
+
+
+.gold-text {
+
+  color: var(--gold) !important;
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+.profile__hero {
+
+  flex-direction: column;
+
+  text-align: center;
+
+}
+
+
+.profile__dates {
+
+  width:100%;
+
+  flex-direction: column;
+
+}
+
+
+.profile__info-grid {
+
+  grid-template-columns:1fr;
+
+}
+
+}

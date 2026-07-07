@@ -1,0 +1,33 @@
+.login__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 0 20px;
+  font-size: 13px;
+}
+
+.login__remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.login__remember input {
+  accent-color: var(--gold);
+}
+
+.login__forgot {
+  font-size: 13px;
+}
+
+.login__server-error {
+  background: rgba(224, 120, 95, 0.1);
+  border: 1px solid rgba(224, 120, 95, 0.35);
+  color: var(--danger);
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}

@@ -1,0 +1,291 @@
+.tracking__header {
+  margin-bottom: 24px;
+}
+
+.tracking__header h1 {
+  font-size: 24px;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+
+.tracking__header p {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.tracking__grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tracking__type-toggle {
+  display: flex;
+  background: var(--panel-light);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+
+.tracking__type-toggle button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 9px;
+  border-radius: 7px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tracking__type-toggle button.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.tracking__row {
+
+  display:grid;
+
+  grid-template-columns:
+  minmax(0,1fr)
+  minmax(0,1fr);
+
+  gap:12px;
+
+}
+
+
+.tracking__row > * {
+
+  min-width:0;
+
+}
+
+.tracking__custom-category {
+  display: flex;
+  gap: 8px;
+  margin: -10px 0 18px;
+}
+
+.tracking__custom-input {
+  flex: 1;
+  background: var(--panel-light);
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--paper);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.tracking__custom-category button {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tracking__upload {
+  margin-top: 6px;
+}
+
+.tracking__upload-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed var(--hairline);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  justify-content: center;
+}
+
+.tracking__upload-label:hover {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.tracking__list-card {
+
+  max-height: 520px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+}
+
+
+/* nice scrollbar */
+.tracking__list-card::-webkit-scrollbar {
+
+  width: 6px;
+
+}
+
+
+.tracking__list-card::-webkit-scrollbar-thumb {
+
+  background: var(--gold-soft);
+
+  border-radius: 10px;
+
+}
+
+.tracking__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tracking__table th {
+  text-align: left;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tracking__table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--paper);
+}
+
+.tracking__desc {
+
+  color: var(--ink-muted);
+
+  max-width: 280px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+}
+.align-right {
+  text-align: right;
+}
+
+.positive {
+  color: var(--sage);
+}
+
+.negative {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .tracking__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.tracking__table th:nth-child(1),
+.tracking__table td:nth-child(1){
+
+  width:130px;
+
+}
+
+
+.tracking__table th:nth-child(2),
+.tracking__table td:nth-child(2){
+
+  width:130px;
+
+}
+
+
+.tracking__table th:nth-child(4),
+.tracking__table td:nth-child(4){
+
+  width:150px;
+
+}
+/* Edit and Delete buttons */
+
+.tracking__table td:last-child {
+
+  width: 95px;
+
+  white-space: nowrap;
+
+}
+
+
+.tracking__action {
+
+  width: 32px;
+
+  height: 32px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-right: 8px;
+
+  border-radius: 10px;
+
+  border: 1px solid var(--hairline);
+
+  background: var(--panel-light);
+
+  color: var(--gold);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+
+}
+
+
+.tracking__action:hover {
+
+  background: var(--gold-soft);
+
+  transform: translateY(-2px);
+
+}
+
+
+.tracking__action.delete {
+
+  color: #ff7777;
+
+}
+
+
+.tracking__action.delete:hover {
+
+  background: rgba(255, 80, 80, 0.12);
+
+}
+
+
+/* spacing between amount and action buttons */
+
+.align-right {
+
+  text-align: right;
+
+  padding-right: 20px !important;
+
+}

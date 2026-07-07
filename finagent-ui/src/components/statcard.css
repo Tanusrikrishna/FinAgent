@@ -1,0 +1,45 @@
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.stat-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.stat-card__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-card__icon {
+  color: var(--gold);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--paper);
+}
+
+.stat-card__trend {
+  margin-top: 6px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.stat-card__trend--up {
+  color: var(--sage);
+}
+
+.stat-card__trend--down {
+  color: var(--danger);
+}

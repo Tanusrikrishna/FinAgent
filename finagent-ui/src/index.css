@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- Color: "Ledger" palette --- */
+  --void: #0a1512;
+  --panel: #0f1e19;
+  --panel-light: #15271f;
+  --card: #142720;
+  --gold: #c9a24b;
+  --gold-soft: rgba(201, 162, 75, 0.14);
+  --gold-line: rgba(201, 162, 75, 0.35);
+  --sage: #7fa98e;
+  --paper: #f4f1e4;
+  --ink-muted: #9fb0a6;
+  --danger: #e0785f;
+  --hairline: rgba(244, 241, 228, 0.09);
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+
+  /* --- Type --- */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--void);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+/* Consistent, visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Native date/time inputs default to a light color scheme, which paints a
+   bright white box around the calendar icon on our dark fields. Force the
+   dark scheme so the icon and any native popover match the rest of the UI. */
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'] {
+  color-scheme: dark;
+  min-width: 0;
+}

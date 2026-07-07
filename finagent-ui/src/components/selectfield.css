@@ -1,0 +1,25 @@
+@import './inputfield.css';
+
+.select__control {
+  position: relative;
+  padding-right: 10px;
+}
+
+.select__input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 22px;
+  cursor: pointer;
+}
+
+.select__input option {
+  background: var(--panel-light);
+  color: var(--paper);
+}
+
+.select__chevron {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: var(--ink-muted);
+}
