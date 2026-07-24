@@ -308,16 +308,3 @@ uvicorn app.main:app --reload
 - Multi-language Support
 
 ---
-
-# 👨‍💻 Author
-
-**Tanusri Krishna**
-
-Artificial Intelligence & Data Science Student
-
-GitHub:
-https://github.com/Tanusrikrishna
-
----
-
-## ⭐ If you found this project useful, consider giving it a star!
