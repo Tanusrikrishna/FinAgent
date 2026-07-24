@@ -1,227 +1,323 @@
-# 💰 FinAgent AI - Personalized Finance Planning Assistant
+# 💰 FinAgent AI - Personalized Financial Planning Assistant
 
-FinAgent AI is an AI-powered personal finance management platform designed to help users manage their money effectively by tracking income, expenses, investments, and financial goals.
-
-The platform combines financial analytics with an AI assistant to provide personalized insights, improve financial awareness, and support better financial decision-making.
-
----
-
-## 🚀 Features
-
-### 🔐 Authentication System
-- User registration and login
-- Secure password encryption
-- JWT-based authentication
-- Protected user data access
+![React](https://img.shields.io/badge/Frontend-React-blue)
+![Node.js](https://img.shields.io/badge/Backend-Node.js-green)
+![FastAPI](https://img.shields.io/badge/AI-FastAPI-009688)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue)
+![ChromaDB](https://img.shields.io/badge/RAG-ChromaDB-orange)
+![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter-purple)
 
 ---
 
-### 👤 Financial Profile Management
-Users can create and manage their financial profile including:
+## 📖 Overview
 
-- Income details
-- Salary information
-- Country and currency preferences
-- Risk level
-- Financial experience
+FinAgent AI is an intelligent financial planning assistant that combines **structured financial data** with **Retrieval-Augmented Generation (RAG)** to deliver personalized financial recommendations.
 
----
+Unlike traditional AI chatbots, FinAgent AI understands a user's financial profile, transaction history, goals, and financial knowledge before generating recommendations.
 
-### 💳 Transaction Management
-Track complete financial activity:
-
-- Add income and expenses
-- Update transactions
-- Delete transactions
-- Categorize spending
-- Analyze expense patterns
+The project follows a **Hybrid AI Architecture**, where structured financial information is retrieved from PostgreSQL while financial knowledge is retrieved from a ChromaDB vector database before being sent to the Large Language Model.
 
 ---
 
-### 🎯 Financial Goal Tracking
+# ✨ Features
 
-Users can create personal financial goals such as:
-
-- Travel planning
-- Emergency savings
-- Major purchases
-- Long-term goals
-
-Features include:
-
-- Target amount tracking
-- Savings progress updates
-- Goal completion visualization
+- 🔐 JWT Authentication
+- 👤 User Profile Management
+- 💰 Income & Expense Tracking
+- 🎯 Financial Goal Management
+- 📊 Personalized Financial Analysis
+- 📚 Financial Knowledge Retrieval (RAG)
+- 🤖 AI-powered Financial Advisor
+- 📈 Investment & Budget Recommendations
+- 🧠 Intent-Aware Query Analysis
 
 ---
 
-### 📊 Smart Dashboard
+# 🏗 System Architecture
 
-Provides a complete financial overview:
-
-- Total balance
-- Income summary
-- Expense summary
-- Savings rate
-- Financial health score
-- Monthly income vs expense trends
-- Spending analysis by category
-- Goal progress tracking
-
----
-
-### 🤖 AI Financial Coach
-
-An AI-powered assistant that analyzes user financial data and provides personalized guidance.
-
-The AI assistant can:
-
-- Review spending habits
-- Analyze savings progress
-- Provide budgeting suggestions
-- Explain investment options
-- Support goal planning
-
-Investment education includes:
-
-- Fixed Deposits (FD)
-- Systematic Investment Plans (SIP)
-- Mutual Funds
-- Bonds
-
-The assistant generates responses based on:
-
-- User profile
-- Transactions
-- Financial goals
+```
+                        React Frontend
+                              │
+                              ▼
+                    Node.js (Express API)
+                              │
+                              ▼
+                  FastAPI AI Service (Python)
+                              │
+                              ▼
+                    Semantic Query Analyzer
+                              │
+                              ▼
+                  Generates Retrieval Plan
+                              │
+                ┌─────────────┴─────────────┐
+                ▼                           ▼
+      PostgreSQL Retriever          ChromaDB RAG
+   (Financial User Data)      (Financial Knowledge PDFs)
+                │                           │
+                └─────────────┬─────────────┘
+                              ▼
+                    Context Processor
+                              ▼
+                     Context Builder
+                              ▼
+                     Prompt Composer
+                              ▼
+                  Recommendation Engine
+                              ▼
+                     OpenRouter LLM
+                              ▼
+                Personalized AI Response
+```
 
 ---
 
-### 📈 Reports & Insights
+# 🧠 AI Workflow
 
-Generate financial summaries including:
+## Step 1 - User Query
 
-- Monthly income analysis
-- Expense breakdown
-- Savings overview
-- Category-wise spending reports
+The user asks a financial question through the React application.
 
----
+Example:
 
-## 🛠️ Technology Stack
-
-### Frontend
-- React.js
-- Vite
-- CSS
-- Axios
-
-### Backend
-- Node.js
-- Express.js
-- PostgreSQL
-
-### Authentication
-- JSON Web Token (JWT)
-- bcrypt password hashing
-
-### AI Integration
-- Large Language Model (LLM)
-- OpenRouter API
-- Custom financial assistant prompting
+> "Can I invest ₹5000 every month in SIP?"
 
 ---
 
-## 🏗️ System Architecture
+## Step 2 - Semantic Query Analysis
 
+The Query Analyzer identifies:
 
-Frontend (React)
+- User Intent
+- Confidence Score
+- Retrieval Plan
 
-↓
+Example:
 
-Backend API (Node + Express)
-
-↓
-
-PostgreSQL Database
-
-↓
-
-AI Financial Assistant
-
+```json
+{
+  "intent": "investment_recommendation",
+  "confidence": 0.98,
+  "retrieval_plan": {
+    "profile": [
+      "monthly_income",
+      "risk_level",
+      "financial_experience"
+    ],
+    "summary": [
+      "current_balance",
+      "total_income",
+      "total_expense"
+    ],
+    "transactions": [
+      "last_5"
+    ],
+    "goals": [
+      "active_goals"
+    ],
+    "knowledge": [
+      "sip",
+      "mutual funds",
+      "risk"
+    ]
+  }
+}
+```
 
 ---
 
-## 🗄️ Database Modules
+## Step 3 - Hybrid Retrieval
 
-The application manages:
+The Retrieval Plan determines which data should be fetched.
 
-- Users
-- Financial Profiles
+### PostgreSQL
+
+Retrieves
+
+- User Profile
+- Financial Summary
 - Transactions
 - Goals
 
+### ChromaDB
+
+Retrieves
+
+Relevant financial knowledge from official financial education documents including:
+
+- RBI Financial Literacy
+- SEBI Investor Education
+- Mutual Fund Guides
+- SIP Documentation
+- Financial Planning Guides
+
 ---
 
-## ⚙️ Setup Instructions
+## Step 4 - Context Processing
 
-Clone repository:
+The Context Processor combines both structured and unstructured data into a clean AI-ready context.
 
-```bash
-git clone <repository-url>
+It removes unnecessary information while preserving important financial insights.
+
+---
+
+## Step 5 - Prompt Generation
+
+The Prompt Composer creates a personalized prompt by combining
+
+- User Financial Profile
+- Spending Summary
+- Goals
+- Retrieved Financial Knowledge
+- User Question
+
+---
+
+## Step 6 - AI Recommendation
+
+The Recommendation Engine sends the final prompt to OpenRouter and generates a personalized financial recommendation.
+
+---
+
+# 💻 Tech Stack
+
+## Frontend
+
+- React.js
+- Tailwind CSS
+- Axios
+
+## Backend
+
+- Node.js
+- Express.js
+- JWT Authentication
+
+## AI Service
+
+- Python
+- FastAPI
+- LangChain
+- HuggingFace Embeddings
+- ChromaDB
+- OpenRouter API
+
+## Database
+
+- PostgreSQL
+
+---
+
+# 📂 Project Structure
+
+```
+FinAgent-AI
+
+│
+├── frontend/
+│
+├── backend/
+│
+└── ai-service/
+      │
+      ├── app/
+      │      ├── query_analyzer.py
+      │      ├── postgres_context.py
+      │      ├── rag.py
+      │      ├── context_processor.py
+      │      ├── context_builder.py
+      │      ├── prompts.py
+      │      ├── recommender.py
+      │      └── main.py
+      │
+      ├── knowledge/
+      │
+      └── requirements.txt
 ```
 
-Install backend dependencies:
+---
+
+# 🗄 Database
+
+PostgreSQL stores
+
+- Users
+- Financial Profile
+- Transactions
+- Financial Goals
+
+ChromaDB stores vector embeddings of financial education documents for Retrieval-Augmented Generation.
+
+---
+
+# 🤖 AI Capabilities
+
+The assistant can provide
+
+- Budget Analysis
+- Savings Advice
+- Expense Analysis
+- Goal Planning
+- Investment Guidance
+- Financial Education
+- SIP Recommendations
+- Mutual Fund Information
+- Emergency Fund Planning
+
+---
+
+# 🚀 Running the Project
+
+## Frontend
 
 ```bash
-cd backend
-
 npm install
-```
-
-Install frontend dependencies:
-
-```bash
-cd finagent-ui
-
-npm install
-```
-
-Run application:
-
-Backend:
-
-```bash
-npm start
-```
-
-Frontend:
-
-```bash
 npm run dev
 ```
 
 ---
 
-## 🔮 Future Enhancements
+## Backend
 
-- AI conversation memory
-- Advanced investment planning
-- AI-generated financial reports
-- Budget prediction
-- Spending pattern detection
-- Mobile application support
+```bash
+npm install
+npm start
+```
 
 ---
 
-## 📌 Project Status
+## AI Service
 
-Completed Modules:
+```bash
+pip install -r requirements.txt
 
-- Authentication
-- Profile Management
-- Transaction Tracking
-- Goal Planning
-- Dashboard Analytics
-- Reports
-- AI Financial Assistant
+uvicorn app.main:app --reload
+```
+
+---
+
+# 📌 Future Improvements
+
+- Streaming AI Responses
+- Improved Conversational UI
+- Better Markdown Rendering
+- Interactive Financial Charts
+- AI Memory Across Sessions
+- LangGraph-based AI Workflow
+- Voice Assistant Support
+- Multi-language Support
+
+---
+
+# 👨‍💻 Author
+
+**Tanusri Krishna**
+
+Artificial Intelligence & Data Science Student
+
+GitHub:
+https://github.com/Tanusrikrishna
+
+---
+
+## ⭐ If you found this project useful, consider giving it a star!
